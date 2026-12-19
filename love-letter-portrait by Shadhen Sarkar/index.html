@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09070d">
+<title>52 Languages · Love Letter Portrait by Shadhen Sarkar</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #09070d;
+    --panel: #141019;
+    --panel-2: #1b1421;
+    --line: rgba(255,255,255,.09);
+    --text: #f8edf4;
+    --muted: #aa9cab;
+    --pink: #ff83c1;
+    --pink-2: #e84b9b;
+    --gold: #ffd38a;
+    --green: #9fe7c1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  body {
+    background:
+      radial-gradient(ellipse at 72% 10%, rgba(120,48,103,.18), transparent 42%),
+      radial-gradient(ellipse at 8% 85%, rgba(67,45,103,.14), transparent 40%),
+      var(--bg);
+  }
+  button, input, select { font: inherit; }
+  button, .btn {
+    min-height: 40px; border: 1px solid rgba(255,131,193,.25); border-radius: 11px;
+    padding: 9px 13px; color: var(--text); background: #281a2b; cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  button:hover, .btn:hover { transform: translateY(-1px); border-color: rgba(255,131,193,.65); background: #38223a; }
+  button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+  button.primary { border: 0; color: #200d1a; font-weight: 750; background: linear-gradient(110deg, #ff9bcf, #ffc2a6 55%, #ffe1a5); }
+  button.primary:hover { background: linear-gradient(110deg, #ffb1d9, #ffd0b9 55%, #ffe9bd); }
+  button.subtle { background: #19131e; border-color: var(--line); }
+  button.active { border-color: rgba(159,231,193,.65); color: #baf6d5; background: rgba(50,111,81,.18); }
+  .app { width: min(1440px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 34px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: #210d1b; font-size: 22px; background: linear-gradient(140deg, #ff91ca, #ffd59b); box-shadow: 0 8px 30px rgba(241,105,172,.16); }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: .02em; }
+  .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+  .top-tag { border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; color: #d7c6d4; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .workspace { display: grid; grid-template-columns: minmax(285px, 350px) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .panel, .preview-panel { border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, rgba(27,21,32,.96), rgba(17,13,22,.96)); box-shadow: 0 20px 70px rgba(0,0,0,.24); }
+  .panel { padding: 19px; }
+  .panel-head { margin-bottom: 17px; }
+  .eyebrow { color: var(--pink); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+  .panel-head h2 { margin: 6px 0 4px; font-size: 19px; letter-spacing: -.02em; }
+  .panel-head p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .group { padding: 15px 0; border-top: 1px solid var(--line); }
+  .group:first-of-type { border-top: 0; padding-top: 0; }
+  .group-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; color: #e9dce7; font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+  .group-title span:last-child { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+  .upload-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .btn { display: flex; justify-content: center; align-items: center; text-align: center; font-size: 12px; font-weight: 700; }
+  .btn input { display: none; }
+  .small-note, .status { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .status { min-height: 17px; color: #d7bbce; }
+  .status.success { color: var(--green); }
+  .status.error { color: #ff9d9d; }
+  input[type="text"], select {
+    display: block; width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid var(--line);
+    border-radius: 10px; outline: 0; color: var(--text); background: #0f0c14; font-size: 12px;
+  }
+  input[type="text"]:focus, select:focus { border-color: rgba(255,131,193,.65); box-shadow: 0 0 0 3px rgba(255,131,193,.08); }
+  .field-label { display: block; margin: 0 0 7px; color: #cdbccc; font-size: 11px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .button-row button { font-size: 11px; padding-left: 8px; padding-right: 8px; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .stat { padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+  .stat strong { display: block; font-size: 19px; letter-spacing: -.04em; }
+  .stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+  .language-current { margin-top: 10px; padding: 10px 11px; border: 1px solid rgba(255,131,193,.2); border-radius: 11px; background: rgba(255,131,193,.055); }
+  .language-current small { display: block; color: var(--pink); font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .language-current strong { display: block; overflow: hidden; margin-top: 4px; color: #fff1f7; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+  .language-current span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+  .record-area { margin-top: 12px; }
+  .record-area button { width: 100%; min-height: 44px; }
+  .progress { height: 5px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #302535; }
+  .progress > div { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff84c0, #ffdc9c); transition: width .08s linear; }
+  .preview-panel { min-height: 780px; padding: 18px; display: flex; flex-direction: column; align-items: center; }
+  .preview-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; }
+  .preview-head strong { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .preview-head span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+  .preview-chip { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: #d8c5d5; font-size: 10px; white-space: nowrap; }
+  .stage-frame {
+    position: relative; width: min(100%, 430px); aspect-ratio: 9 / 16; overflow: hidden; flex: 0 0 auto;
+    border: 1px solid rgba(255,255,255,.11); border-radius: 17px; background: #050307;
+    box-shadow: 0 24px 70px rgba(0,0,0,.5), 0 0 36px rgba(213,72,145,.08);
+  }
+  #stage { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .stage-hint { position: absolute; inset: 0; display: grid; place-content: center; padding: 28px; text-align: center; pointer-events: none; }
+  .stage-hint .hint-icon { font-size: 35px; filter: drop-shadow(0 0 18px rgba(255,131,193,.6)); }
+  .stage-hint strong { margin-top: 12px; font-size: 14px; }
+  .stage-hint span { max-width: 230px; margin-top: 7px; color: #a99aaa; font-size: 11px; line-height: 1.55; }
+  .preview-footer { width: min(100%, 430px); display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 10px; }
+  .preview-footer strong { color: #e9d9e5; font-weight: 650; }
+  .bottom-note { margin: 17px 0 0; color: #887b8c; font-size: 10px; line-height: 1.55; text-align: center; }
+  @media (max-width: 850px) {
+    .app { width: min(100% - 24px, 620px); padding-top: 15px; }
+    .workspace { grid-template-columns: 1fr; }
+    .preview-panel { min-height: unset; grid-row: 1; }
+    .stage-frame { width: min(100%, 360px); }
+    .panel { grid-row: 2; }
+  }
+  @media (max-width: 480px) {
+    .topbar { align-items: flex-start; }
+    .top-tag { font-size: 9px; }
+    .brand h1 { font-size: 14px; }
+    .preview-panel { padding: 12px; }
+    .panel { padding: 15px; }
+    .preview-chip { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">♡</div>
+      <div>
+        <h1>Love Letter Portrait by Shadhen Sarkar</h1>
+        <p>One photo. 52 languages. One feeling.</p>
+      </div>
+    </div>
+    <div class="top-tag">Vertical love story · 9:16</div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel" aria-label="Portrait controls">
+      <div class="panel-head">
+        <div class="eyebrow">Create your reel</div>
+        <h2>Make it personal.</h2>
+        <p>Turn a portrait into a moving love letter, written in 52 languages.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span>01 · Your photo</span><span>Best: clear face</span></div>
+        <div class="upload-row">
+          <label class="btn primary">＋ Choose a photo<input id="file" type="file" accept="image/*"></label>
+          <button id="removeBg" class="subtle" disabled>✦ Remove background</button>
+        </div>
+        <p id="photoStatus" class="status">Choose a portrait to begin. Background removal needs an internet connection to load its AI model.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span>02 · Opening line</span><span>One sentence</span></div>
+        <label class="field-label" for="openingText">Colourful intro text</label>
+        <input id="openingText" type="text" maxlength="110" value="I love you — in 52 languages, and in every little detail.">
+        <p class="small-note">This appears at the beginning of the camera story.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span>03 · Typography</span><span>Reel style</span></div>
+        <div class="two-col">
+          <div>
+            <label class="field-label" for="fontStyle">Typeface</label>
+            <select id="fontStyle">
+              <option value="clean">Modern clean</option>
+              <option value="elegant">Elegant serif</option>
+              <option value="mono">Minimal mono</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="videoDuration">Video length</label>
+            <select id="videoDuration">
+              <option value="12">12 seconds</option>
+              <option value="15">15 seconds</option>
+              <option value="20">20 seconds</option>
+            </select>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>52 / 52</strong><span>Languages included</span></div>
+          <div class="stat"><strong id="wordCount">0</strong><span>Portrait text details</span></div>
+        </div>
+        <div class="language-current" aria-live="polite">
+          <small>Language under your cursor</small>
+          <strong id="activePhrase">Move over the portrait</strong>
+          <span id="activeLanguage">The words will reveal their colour.</span>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span>04 · Motion & effects</span><span>Preview controls</span></div>
+        <div class="button-row">
+          <button id="playStory" class="active">Ⅱ Pause story</button>
+          <button id="tour" class="subtle">◎ Guided tour</button>
+        </div>
+        <div class="button-row">
+          <button id="loop" class="active">↻ Loop on</button>
+          <button id="savePng" class="subtle" disabled>↓ Save PNG</button>
+        </div>
+        <p id="tourStatus" class="small-note">Hover to reveal colour. Press and hold the left mouse button on a word for a slow 4× close-up. While holding, move to pan; release to ease back to the subtle portrait animation.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span>05 · Background music</span><span>Preview + video export</span></div>
+        <div class="upload-row">
+          <label class="btn">♫ Choose music (MP3 / WAV)<input id="musicFile" type="file" accept="audio/*"></label>
+          <button id="musicToggle" class="subtle" disabled>▶ Play music</button>
+        </div>
+        <label class="field-label" for="musicVolume" style="margin-top:10px">Music volume <span id="musicVolumeValue">35%</span></label>
+        <input id="musicVolume" type="range" min="0" max="100" value="35" style="width:100%;accent-color:#ff83c1">
+        <p id="musicStatus" class="status">Choose an audio file. It will play in the website and will also be mixed into the exported reel.</p>
+        <p class="small-note">Browsers require a click before music can play. The selected track loops in preview; video export starts it from the beginning and adds it as an audio track.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span>06 · Export</span><span>Full HD vertical + music</span></div>
+        <button id="record" class="primary" disabled>● Render 1080 × 1920 video</button>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p id="exportStatus" class="status">Video export uses the format supported by your browser (usually WebM in Chrome).</p>
+      </div>
+    </section>
+
+    <section class="preview-panel" aria-label="Vertical reel preview">
+      <div class="preview-head">
+        <div><strong>Live reel preview</strong><span>Camera zoom · glowing type · 52 translations <p>· Hold Left mouse button to zoom in</p></span></div>
+        <div class="preview-chip">1080 × 1920</div>
+      </div>
+      <div class="stage-frame">
+        <canvas id="stage" width="540" height="960"></canvas>
+        <div id="stageHint" class="stage-hint">
+          <div class="hint-icon">✧</div>
+          <strong>Your love story starts here</strong>
+          <span>Upload a close-up portrait. The photo will be rebuilt from tiny multilingual words.</span>
+        </div>
+      </div>
+      <div class="preview-footer"><span><strong>9:16</strong> vertical composition</span><span><strong>52</strong> languages · seamless loop</span></div>
+      <p class="bottom-note">Tip: a well-lit, front-facing photo gives the clearest face details. Background removal works best with one person in the frame.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+'use strict';
+
+// Every entry is a translation of “I love you”. Some languages naturally mark
+// the speaker's gender; the wording below uses a masculine speaker where needed.
+const LANGUAGES = [
+  { name: 'English', phrase: 'I love you' },
+  { name: 'Spanish', phrase: 'Te amo' },
+  { name: 'French', phrase: 'Je t’aime' },
+  { name: 'German', phrase: 'Ich liebe dich' },
+  { name: 'Italian', phrase: 'Ti amo' },
+  { name: 'Portuguese', phrase: 'Eu te amo' },
+  { name: 'Dutch', phrase: 'Ik hou van jou' },
+  { name: 'Danish', phrase: 'Jeg elsker dig' },
+  { name: 'Swedish', phrase: 'Jag älskar dig' },
+  { name: 'Norwegian', phrase: 'Jeg elsker deg' },
+  { name: 'Finnish', phrase: 'Minä rakastan sinua' },
+  { name: 'Icelandic', phrase: 'Ég elska þig' },
+  { name: 'Polish', phrase: 'Kocham cię' },
+  { name: 'Czech', phrase: 'Miluji tě' },
+  { name: 'Slovak', phrase: 'Ľúbim ťa' },
+  { name: 'Hungarian', phrase: 'Szeretlek' },
+  { name: 'Romanian', phrase: 'Te iubesc' },
+  { name: 'Greek', phrase: 'Σ’ αγαπώ' },
+  { name: 'Russian', phrase: 'Я тебя люблю' },
+  { name: 'Ukrainian', phrase: 'Я тебе кохаю' },
+  { name: 'Bulgarian', phrase: 'Обичам те' },
+  { name: 'Serbian', phrase: 'Волим те' },
+  { name: 'Croatian', phrase: 'Volim te' },
+  { name: 'Albanian', phrase: 'Të dua' },
+  { name: 'Turkish', phrase: 'Seni seviyorum' },
+  { name: 'Arabic', phrase: 'أحبك' },
+  { name: 'Hebrew', phrase: 'אני אוהב אותך' },
+  { name: 'Persian', phrase: 'دوستت دارم' },
+  { name: 'Hindi', phrase: 'मैं तुमसे प्यार करता हूँ' },
+  { name: 'Bengali', phrase: 'আমি তোমাকে ভালোবাসি' },
+  { name: 'Urdu', phrase: 'میں تم سے محبت کرتا ہوں' },
+  { name: 'Punjabi', phrase: 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ' },
+  { name: 'Gujarati', phrase: 'હું તને પ્રેમ કરું છું' },
+  { name: 'Marathi', phrase: 'मी तुझ्यावर प्रेम करतो' },
+  { name: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
+  { name: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' },
+  { name: 'Kannada', phrase: 'ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ' },
+  { name: 'Malayalam', phrase: 'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു' },
+  { name: 'Nepali', phrase: 'म तिमीलाई माया गर्छु' },
+  { name: 'Chinese', phrase: '我爱你' },
+  { name: 'Japanese', phrase: '愛してる' },
+  { name: 'Korean', phrase: '사랑해' },
+  { name: 'Thai', phrase: 'ฉันรักคุณ' },
+  { name: 'Vietnamese', phrase: 'Anh yêu em' },
+  { name: 'Indonesian', phrase: 'Aku cinta kamu' },
+  { name: 'Malay', phrase: 'Saya cintakan awak' },
+  { name: 'Filipino', phrase: 'Mahal kita' },
+  { name: 'Swahili', phrase: 'Nakupenda' },
+  { name: 'Zulu', phrase: 'Ngiyakuthanda' },
+  { name: 'Afrikaans', phrase: 'Ek is lief vir jou' },
+  { name: 'Yoruba', phrase: 'Mo nífẹ̀ẹ́ rẹ' },
+  { name: 'Burmese', phrase: 'မင်းကိုချစ်တယ်' }
+];
+
+const PREVIEW_W = 540;
+const PREVIEW_H = 960;
+const FONT_SIZE = 3.8;
+const LINE_GAP = 4.05;
+const HOVER_RADIUS = 37;
+const STORY_LENGTH = 12;
+const EXPORT_W = 1080;
+const EXPORT_H = 1920;
+
+const stage = document.getElementById('stage');
+const ctx = stage.getContext('2d', { alpha: false });
+const sourceCanvas = document.createElement('canvas');
+sourceCanvas.width = PREVIEW_W;
+sourceCanvas.height = PREVIEW_H;
+const sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+const fileInput = document.getElementById('file');
+const removeBgBtn = document.getElementById('removeBg');
+const savePngBtn = document.getElementById('savePng');
+const recordBtn = document.getElementById('record');
+const photoStatus = document.getElementById('photoStatus');
+const stageHint = document.getElementById('stageHint');
+const openingInput = document.getElementById('openingText');
+const fontSelect = document.getElementById('fontStyle');
+const durationSelect = document.getElementById('videoDuration');
+const playBtn = document.getElementById('playStory');
+const tourBtn = document.getElementById('tour');
+const loopBtn = document.getElementById('loop');
+const exportStatus = document.getElementById('exportStatus');
+const progressBar = document.getElementById('progressBar');
+const tourStatus = document.getElementById('tourStatus');
+const activePhraseEl = document.getElementById('activePhrase');
+const activeLanguageEl = document.getElementById('activeLanguage');
+const wordCountEl = document.getElementById('wordCount');
+const musicFileInput = document.getElementById('musicFile');
+const musicToggleBtn = document.getElementById('musicToggle');
+const musicVolumeInput = document.getElementById('musicVolume');
+const musicVolumeValue = document.getElementById('musicVolumeValue');
+const musicStatus = document.getElementById('musicStatus');
+
+// One selected local audio track is used for both live playback and video export.
+const musicAudio = new Audio();
+musicAudio.loop = true;
+musicAudio.preload = 'auto';
+let musicObjectUrl = null;
+let musicLoaded = false;
+let audioContext = null;
+let musicSourceNode = null;
+let musicGainNode = null;
+let recordingAudioDestination = null;
+let musicFadeTimer = null;
+
+let originalImage = null;
+let removedImageCanvas = null;
+let words = [];
+let photoReady = false;
+let isPlaying = true;
+let loopEnabled = true;
+let pointer = { x: -1000, y: -1000 };
+let activeWordKey = '';
+// Click once to enter the close-up; move the pointer to pan smoothly.
+// Click the focused word again (or another word) to retarget / exit.
+let focusAnimation = null;
+let isPointerHeld = false;
+let lastFrameAt = 0;
+let tourActive = false;
+let tourStart = 0;
+let storyStart = performance.now();
+let pausedSeconds = 0;
+let exportTimer = null;
+let activeRecorder = null;
+let currentObjectUrl = null;
+let shineOffset = 0;
+
+function fontFamily() {
+  if (fontSelect.value === 'elegant') return 'Georgia, "Noto Serif", serif';
+  if (fontSelect.value === 'mono') return 'ui-monospace, "Cascadia Code", monospace';
+  return 'system-ui, "Noto Sans", sans-serif';
+}
+
+function setStatus(element, message, type = '') {
+  element.textContent = message;
+  element.classList.remove('success', 'error');
+  if (type) element.classList.add(type);
+}
+
+function drawFullPortrait(image, targetContext, width, height) {
+  const iw = image.naturalWidth || image.width;
+  const ih = image.naturalHeight || image.height;
+  // Fit the entire source photo inside the 9:16 frame instead of cropping
+  // its edges. This keeps the person's full face/body visible when zoomed out.
+  const scale = Math.min(width / iw, height / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (width - dw) / 2;
+  const dy = (height - dh) / 2;
+  targetContext.imageSmoothingEnabled = true;
+  targetContext.imageSmoothingQuality = 'high';
+  targetContext.drawImage(image, dx, dy, dw, dh);
+}
+
+function buildPortrait(imageSource) {
+  sourceCtx.clearRect(0, 0, PREVIEW_W, PREVIEW_H);
+  if (imageSource) drawFullPortrait(imageSource, sourceCtx, PREVIEW_W, PREVIEW_H);
+  const pixelData = sourceCtx.getImageData(0, 0, PREVIEW_W, PREVIEW_H).data;
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = `700 ${FONT_SIZE}px ${fontFamily()}`;
+  measure.textBaseline = 'middle';
+  words = [];
+
+  // A dense micro-type grid gives the eyes, nose, hairline and face outline
+  // enough samples to remain recognizable even when the camera is fully out.
+  const xSamples = [.16, .5, .84];
+  const ySamples = [-1, 0, 1];
+  const samplePixel = (x, y) => {
+    const px = Math.max(0, Math.min(PREVIEW_W - 1, Math.round(x)));
+    const py = Math.max(0, Math.min(PREVIEW_H - 1, Math.round(y)));
+    const i = (py * PREVIEW_W + px) * 4;
+    return [pixelData[i], pixelData[i + 1], pixelData[i + 2], pixelData[i + 3] / 255];
+  };
+
+  let row = 0;
+  for (let y = LINE_GAP / 2; y < PREVIEW_H; y += LINE_GAP, row++) {
+    // Slightly stagger alternate rows so the image does not form visible columns.
+    let x = (row % 2 ? -13 : -3) - Math.random() * 12;
+    while (x < PREVIEW_W) {
+      const languageIndex = Math.floor(Math.random() * LANGUAGES.length);
+      const language = LANGUAGES[languageIndex];
+      const width = measure.measureText(language.phrase).width;
+      let r = 0, g = 0, b = 0, alpha = 0, samples = 0;
+      for (const xf of xSamples) {
+        for (const yo of ySamples) {
+          const pixel = samplePixel(x + Math.max(width, 5) * xf, y + yo);
+          r += pixel[0]; g += pixel[1]; b += pixel[2]; alpha += pixel[3]; samples++;
+        }
+      }
+      r /= samples; g /= samples; b /= samples; alpha /= samples;
+      const rawLuminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      // A gentle contrast curve preserves shadow detail while separating facial features.
+      const luminance = Math.max(0, Math.min(1, (rawLuminance - .46) * 1.28 + .46));
+      if (alpha > 0.08) {
+        words.push({
+          text: language.phrase, language: language.name, languageIndex,
+          x, y, width, r, g, b, alpha,
+          luminance, seed: Math.random() * Math.PI * 2
+        });
+      }
+      x += Math.max(width, 6) + 1.15;
+    }
+  }
+  photoReady = true;
+  focusAnimation = null;
+  isPointerHeld = false;
+  stageHint.style.display = 'none';
+  savePngBtn.disabled = false;
+  recordBtn.disabled = false;
+  removeBgBtn.disabled = false;
+  wordCountEl.textContent = words.length.toLocaleString();
+  activeWordKey = '';
+}
+function getCamera(seconds) {
+  const time = loopEnabled ? seconds % STORY_LENGTH : Math.min(seconds, STORY_LENGTH);
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  };
+  const mix = (from, to, progress) => from + (to - from) * ease(progress);
+
+  // Keep the portrait almost completely zoomed out. Only two very gentle,
+  // slow pushes drift toward slightly different parts of the photo.
+  let zoom = 1;
+  let focusX = PREVIEW_W * .5;
+  let focusY = PREVIEW_H * .5;
+  if (time >= 2.8 && time < 5.4) {
+    const progress = (time - 2.8) / 2.6;
+    zoom = progress < .72
+      ? mix(1, 1.014, progress / .72)
+      : mix(1.014, 1, (progress - .72) / .28);
+    focusX = mix(PREVIEW_W * .5, PREVIEW_W * .485, progress);
+    focusY = mix(PREVIEW_H * .5, PREVIEW_H * .49, progress);
+  } else if (time >= 7.1 && time < 9.8) {
+    const progress = (time - 7.1) / 2.7;
+    zoom = progress < .72
+      ? mix(1, 1.018, progress / .72)
+      : mix(1.018, 1, (progress - .72) / .28);
+    focusX = mix(PREVIEW_W * .5, PREVIEW_W * .515, progress);
+    focusY = mix(PREVIEW_H * .5, PREVIEW_H * .508, progress);
+  }
+
+  return { zoom, focusX, focusY, time };
+}
+
+function getSceneCamera(seconds) {
+  const camera = getCamera(seconds);
+  if (!focusAnimation) return { ...camera, focusWord: null, focusStrength: 0 };
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => {
+    const t = clamp(value);
+    // Smoothstep avoids a sudden jump at both ends of the movement.
+    return t * t * (3 - 2 * t);
+  };
+
+  let strength = ease((seconds - focusAnimation.startAt) / 2.8);
+  if (focusAnimation.releaseAt !== null) {
+    const releaseProgress = ease((seconds - focusAnimation.releaseAt) / 2.5);
+    strength = focusAnimation.releaseStrength * (1 - releaseProgress);
+    if (releaseProgress >= 1) {
+      focusAnimation = null;
+      return { ...camera, focusWord: null, focusStrength: 0 };
+    }
+  }
+
+  return {
+    ...camera,
+    zoom: camera.zoom + (4 - camera.zoom) * strength,
+    focusX: camera.focusX + (focusAnimation.currentX - camera.focusX) * strength,
+    focusY: camera.focusY + (focusAnimation.currentY - camera.focusY) * strength,
+    focusWord: focusAnimation.word,
+    focusStrength: strength
+  };
+}
+
+function smoothFocusCamera(deltaSeconds) {
+  if (!focusAnimation || !isPointerHeld || focusAnimation.releaseAt !== null) return;
+  const dt = Math.max(0, Math.min(.05, deltaSeconds));
+  // A calm, damped camera follow; the pointer never snaps the close-up.
+  const blend = 1 - Math.exp(-dt * 3.4);
+  focusAnimation.currentX += (focusAnimation.targetX - focusAnimation.currentX) * blend;
+  focusAnimation.currentY += (focusAnimation.targetY - focusAnimation.currentY) * blend;
+}
+
+function updateFocusTargetFromPointer() {
+  if (!isPointerHeld || !focusAnimation || focusAnimation.releaseAt !== null || pointer.x < -500) return;
+  const zoom = 4;
+  // While the button is held, dragging the pointer pans the close-up toward
+  // the part of the portrait under the pointer. Releasing freezes this target.
+  focusAnimation.targetX = Math.max(0, Math.min(PREVIEW_W,
+    focusAnimation.anchorX + (pointer.x - focusAnimation.pointerStartX) / zoom));
+  focusAnimation.targetY = Math.max(0, Math.min(PREVIEW_H,
+    focusAnimation.anchorY + (pointer.y - focusAnimation.pointerStartY) / zoom));
+}
+
+function beginFocusRelease(seconds) {
+  if (!focusAnimation || focusAnimation.releaseAt !== null) return;
+  const cameraNow = getSceneCamera(seconds);
+  focusAnimation.releaseAt = seconds;
+  focusAnimation.releaseStrength = cameraNow.focusStrength;
+  isPointerHeld = false;
+  tourStatus.textContent = 'Released — easing smoothly back to the full portrait.';
+}
+
+function updateTour(now) {
+  if (!tourActive) return;
+  const elapsed = (now - tourStart) / 1000;
+  const points = [
+    { x: .22, y: .24, label: '01 / The portrait is rebuilt from tiny words.' },
+    { x: .73, y: .38, label: '02 / Hold the left mouse button on a word to zoom slowly, then drag to pan.' },
+    { x: .48, y: .62, label: '03 / Each word carries its language label and a soft glow.' },
+    { x: .53, y: .82, label: '04 / The camera zooms in, then pulls back for the loop.' }
+  ];
+  const segmentDuration = 1.75;
+  if (elapsed >= points.length * segmentDuration) {
+    tourActive = false;
+    pointer = { x: -1000, y: -1000 };
+    tourBtn.classList.remove('active');
+    tourBtn.textContent = '◎ Guided tour';
+    tourStatus.textContent = 'Tour complete. Press and hold the left mouse button on a word for a slow 4× close-up; release to return.';
+    return;
+  }
+  const index = Math.min(points.length - 1, Math.floor(elapsed / segmentDuration));
+  const local = (elapsed - index * segmentDuration) / segmentDuration;
+  const from = points[index];
+  const to = points[Math.min(index + 1, points.length - 1)];
+  const smooth = local * local * (3 - 2 * local);
+  pointer.x = (from.x + (to.x - from.x) * smooth) * PREVIEW_W;
+  pointer.y = (from.y + (to.y - from.y) * smooth) * PREVIEW_H;
+  tourStatus.textContent = points[index].label;
+}
+
+function wrapCanvasText(context, text, maxWidth) {
+  const wordsInLine = String(text || '').trim().split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of wordsInLine) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && context.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else line = candidate;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawOpening(context, timeSeconds) {
+  if (timeSeconds > 3.25 || !openingInput.value.trim()) return;
+  const alpha = timeSeconds < 2.5 ? 1 : Math.max(0, 1 - (timeSeconds - 2.5) / .75);
+  context.save();
+  context.globalAlpha = alpha;
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.font = `800 15px ${fontFamily()}`;
+  const lines = wrapCanvasText(context, openingInput.value.trim(), PREVIEW_W - 76).slice(0, 3);
+  const gradient = context.createLinearGradient(36, 0, PREVIEW_W - 36, 0);
+  gradient.addColorStop(0, '#ff8bc7');
+  gradient.addColorStop(.48, '#ffe0a3');
+  gradient.addColorStop(1, '#9ee6ff');
+  context.shadowColor = 'rgba(255,125,190,.65)';
+  context.shadowBlur = 18;
+  context.fillStyle = gradient;
+  context.font = `800 15px ${fontFamily()}`;
+  const startY = 84 - ((lines.length - 1) * 9);
+  lines.forEach((line, i) => context.fillText(line, PREVIEW_W / 2, startY + i * 20));
+  context.shadowBlur = 0;
+  context.font = `700 7px ${fontFamily()}`;
+  context.fillStyle = 'rgba(255,230,243,.8)';
+  context.letterSpacing = '2px';
+  context.fillText('A LOVE LETTER IN 52 LANGUAGES', PREVIEW_W / 2, 35);
+  context.restore();
+}
+
+function drawScene(targetContext, timeSeconds, targetWidth, targetHeight, options = {}) {
+  const scale = targetWidth / PREVIEW_W;
+  targetContext.save();
+  targetContext.setTransform(1, 0, 0, 1, 0, 0);
+  targetContext.fillStyle = '#050307';
+  targetContext.fillRect(0, 0, targetWidth, targetHeight);
+  targetContext.scale(scale, scale);
+
+  if (photoReady) {
+    const camera = getSceneCamera(timeSeconds);
+    targetContext.save();
+    targetContext.translate(PREVIEW_W / 2, PREVIEW_H / 2);
+    targetContext.scale(camera.zoom, camera.zoom);
+    targetContext.translate(-camera.focusX, -camera.focusY);
+
+    // A very faint source-photo underlay reinforces facial identity; the visible portrait
+    // is still primarily formed by the multilingual micro-text.
+    targetContext.save();
+    targetContext.globalAlpha = .18;
+    targetContext.imageSmoothingEnabled = true;
+    targetContext.imageSmoothingQuality = 'high';
+    targetContext.drawImage(sourceCanvas, 0, 0, PREVIEW_W, PREVIEW_H);
+    targetContext.restore();
+
+    targetContext.font = `700 ${FONT_SIZE}px ${fontFamily()}`;
+    targetContext.textBaseline = 'middle';
+    targetContext.textAlign = 'left';
+    const shineX = ((timeSeconds % 5.3) / 5.3) * (PREVIEW_W + 170) - 85;
+    let closestWord = null;
+    let closestDistance = Infinity;
+
+    for (const word of words) {
+      const screenX = PREVIEW_W / 2 + (word.x + word.width / 2 - camera.focusX) * camera.zoom;
+      const screenY = PREVIEW_H / 2 + (word.y - camera.focusY) * camera.zoom;
+      const dx = screenX - pointer.x;
+      const dy = screenY - pointer.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const near = camera.focusStrength > .08 ? 0 : (distance < HOVER_RADIUS * 2.2 ? Math.exp(-(distance * distance) / (HOVER_RADIUS * HOVER_RADIUS)) : 0);
+      if (near > .12 && distance < closestDistance) {
+        closestDistance = distance;
+        closestWord = word;
+      }
+      const selected = camera.focusWord === word ? camera.focusStrength : 0;
+      // Nearby words form a moving, glowing halo around the clicked phrase.
+      const focalWord = camera.focusWord;
+      const focalDistance = focalWord
+        ? Math.hypot(
+            (word.x + word.width / 2) - (focalWord.x + focalWord.width / 2),
+            (word.y - focalWord.y) * 1.35
+          )
+        : Infinity;
+      const focusAura = focalWord && focalDistance < 92
+        ? Math.exp(-(focalDistance * focalDistance) / (62 * 62)) * camera.focusStrength
+        : 0;
+      const glow = Math.max(near, focusAura);
+      const grey = Math.round(20 + 230 * Math.pow(word.luminance, .92));
+      let r = Math.round(grey + (word.r - grey) * Math.min(1, near * 1.25));
+      let g = Math.round(grey + (word.g - grey) * Math.min(1, near * 1.25));
+      let b = Math.round(grey + (word.b - grey) * Math.min(1, near * 1.25));
+      if (focusAura > .015) {
+        const tint = Math.min(.88, focusAura * .9);
+        r = Math.round(r + (255 - r) * tint);
+        g = Math.round(g + (115 - g) * tint);
+        b = Math.round(b + (194 - b) * tint);
+      }
+      if (selected > .015) {
+        r = Math.round(r + (255 - r) * selected * .94);
+        g = Math.round(g + (145 - g) * selected * .9);
+        b = Math.round(b + (220 - b) * selected * .94);
+      }
+      const shine = Math.max(0, 1 - Math.abs(screenX - shineX) / 48) * .42;
+      r = Math.min(255, Math.round(r + (255 - r) * shine));
+      g = Math.min(255, Math.round(g + (226 - g) * shine));
+      b = Math.min(255, Math.round(b + (248 - b) * shine));
+      const float = near * 1.5 * Math.sin(timeSeconds * 1.35 + word.seed)
+        + focusAura * 4.2 * Math.sin(timeSeconds * 2.05 + word.seed);
+      const driftX = focusAura * 2.8 * Math.cos(timeSeconds * 1.7 + word.seed);
+      targetContext.globalAlpha = Math.max(.18, word.alpha * .99);
+      targetContext.fillStyle = `rgb(${r},${g},${b})`;
+      targetContext.shadowColor = selected > .015
+        ? `rgba(255,105,185,${Math.min(.99, .6 + selected * .39)})`
+        : focusAura > .04
+          ? `rgba(255,105,185,${Math.min(.92, focusAura * 1.2)})`
+          : near > .04 ? `rgba(${word.r},${word.g},${word.b},${Math.min(.9, near)})` : 'transparent';
+      targetContext.shadowBlur = selected > .015
+        ? 8 + selected * 27
+        : focusAura > .04 ? 3 + focusAura * 21
+        : near > .04 ? 2 + near * 9 : 0;
+      if (selected > .015 || focusAura > .08) {
+        targetContext.save();
+        targetContext.translate(word.x + word.width / 2 + driftX, word.y - float);
+        const localScale = selected > .015 ? 1 + selected * .38 : 1 + focusAura * .13;
+        targetContext.scale(localScale, localScale);
+        targetContext.fillText(word.text, -word.width / 2, 0);
+        targetContext.restore();
+      } else {
+        targetContext.fillText(word.text, word.x + driftX, word.y - float);
+      }
+    }
+    targetContext.globalAlpha = 1;
+    targetContext.shadowBlur = 0;
+    targetContext.restore();
+
+    const labelWord = camera.focusStrength > .06 ? camera.focusWord : closestWord;
+    if (labelWord && !options.exportMode) {
+      targetContext.save();
+      targetContext.textAlign = 'center';
+      targetContext.globalAlpha = .98;
+      if (camera.focusStrength > .06) {
+        // Large top-of-frame language pop-up. The phrase is rendered larger
+        // than the micro-text so every script remains easy to read.
+        const centerX = PREVIEW_W / 2;
+        const boxY = 35;
+        const phraseFontSize = 19;
+        targetContext.font = `700 ${phraseFontSize}px ${fontFamily()}`;
+        const phraseWidth = targetContext.measureText(labelWord.text).width;
+        const fittedSize = phraseWidth > 450 ? phraseFontSize * (450 / phraseWidth) : phraseFontSize;
+        targetContext.font = `700 ${Math.max(13, fittedSize)}px ${fontFamily()}`;
+        const measuredPhrase = Math.min(468, targetContext.measureText(labelWord.text).width);
+        const labelWidth = Math.max(188, Math.min(510, measuredPhrase + 42));
+        targetContext.fillStyle = 'rgba(12,7,15,.88)';
+        targetContext.beginPath();
+        targetContext.roundRect(centerX - labelWidth / 2, boxY, labelWidth, 72, 18);
+        targetContext.shadowColor = 'rgba(255,105,185,.72)';
+        targetContext.shadowBlur = 22;
+        targetContext.fill();
+        targetContext.shadowBlur = 0;
+        targetContext.strokeStyle = 'rgba(255,145,201,.8)';
+        targetContext.lineWidth = 1.5;
+        targetContext.stroke();
+        targetContext.fillStyle = '#ff9dce';
+        targetContext.font = `850 9px ${fontFamily()}`;
+        targetContext.fillText(`LANGUAGE  ·  ${labelWord.language.toUpperCase()}`, centerX, boxY + 23);
+        targetContext.fillStyle = '#fff2f8';
+        targetContext.font = `700 ${Math.max(13, fittedSize)}px ${fontFamily()}`;
+        targetContext.shadowColor = 'rgba(255,121,190,.55)';
+        targetContext.shadowBlur = 9;
+        targetContext.fillText(labelWord.text, centerX, boxY + 51);
+      } else {
+        targetContext.font = `800 10px ${fontFamily()}`;
+        const labelWidth = Math.min(250, Math.max(130, targetContext.measureText(labelWord.language.toUpperCase()).width + 30));
+        const labelX = Math.max(labelWidth / 2 + 8, Math.min(PREVIEW_W - labelWidth / 2 - 8, pointer.x));
+        const labelY = Math.max(28, Math.min(PREVIEW_H - 30, pointer.y + 30));
+        targetContext.fillStyle = 'rgba(18,10,21,.9)';
+        targetContext.beginPath();
+        targetContext.roundRect(labelX - labelWidth / 2, labelY - 15, labelWidth, 30, 15);
+        targetContext.shadowColor = 'rgba(255,105,185,.75)';
+        targetContext.shadowBlur = 15;
+        targetContext.fill();
+        targetContext.strokeStyle = 'rgba(255,145,201,.68)';
+        targetContext.lineWidth = 1.2;
+        targetContext.stroke();
+        targetContext.fillStyle = '#ffd4e8';
+        targetContext.shadowBlur = 0;
+        targetContext.fillText(labelWord.language.toUpperCase(), labelX, labelY + .5);
+      }
+      targetContext.restore();
+    }
+
+    if (!options.exportMode && pointer.x > -500) {
+      targetContext.save();
+      targetContext.beginPath();
+      const ringX = pointer.x + (PREVIEW_W / 2 - pointer.x) * camera.focusStrength;
+      const ringY = pointer.y + (PREVIEW_H / 2 - pointer.y) * camera.focusStrength;
+      targetContext.arc(ringX, ringY, 10 + 1.8 * Math.sin(timeSeconds * 3), 0, Math.PI * 2);
+      targetContext.strokeStyle = 'rgba(255,190,222,.9)';
+      targetContext.lineWidth = 1.3;
+      targetContext.shadowColor = '#ff8ac5';
+      targetContext.shadowBlur = 14;
+      targetContext.stroke();
+      targetContext.restore();
+    }
+  } else {
+    const glow = targetContext.createRadialGradient(PREVIEW_W / 2, PREVIEW_H / 2, 30, PREVIEW_W / 2, PREVIEW_H / 2, 410);
+    glow.addColorStop(0, 'rgba(113,49,91,.26)');
+    glow.addColorStop(1, 'rgba(5,3,7,0)');
+    targetContext.fillStyle = glow;
+    targetContext.fillRect(0, 0, PREVIEW_W, PREVIEW_H);
+    targetContext.textAlign = 'center';
+    targetContext.fillStyle = 'rgba(255,212,235,.7)';
+    targetContext.font = `700 11px ${fontFamily()}`;
+    targetContext.fillText('YOUR PORTRAIT WILL APPEAR HERE', PREVIEW_W / 2, PREVIEW_H * .52);
+  }
+
+  drawOpening(targetContext, timeSeconds);
+  targetContext.save();
+  targetContext.textAlign = 'center';
+  targetContext.font = `750 7px ${fontFamily()}`;
+  targetContext.fillStyle = 'rgba(255,226,241,.74)';
+  targetContext.shadowColor = 'rgba(255,131,193,.45)';
+  targetContext.shadowBlur = 9;
+  targetContext.fillText('52 LANGUAGES  ·  ONE HEART', PREVIEW_W / 2, PREVIEW_H - 35);
+  targetContext.restore();
+  targetContext.restore();
+
+  if (!options.exportMode && photoReady) {
+    const languageWord = findCurrentWord(timeSeconds);
+    if (languageWord) {
+      const key = `${languageWord.language}|${languageWord.text}`;
+      if (key !== activeWordKey) {
+        activeWordKey = key;
+        activePhraseEl.textContent = languageWord.text;
+        activeLanguageEl.textContent = languageWord.language;
+      }
+    }
+  }
+}
+
+function findCurrentWord(timeSeconds) {
+  if (!words.length || pointer.x < -500) return null;
+  const camera = getSceneCamera(timeSeconds);
+  if (camera.focusStrength > .05 && camera.focusWord) return camera.focusWord;
+  let closest = null;
+  let best = Infinity;
+  for (const word of words) {
+    const x = PREVIEW_W / 2 + (word.x + word.width / 2 - camera.focusX) * camera.zoom;
+    const y = PREVIEW_H / 2 + (word.y - camera.focusY) * camera.zoom;
+    const d = Math.hypot(x - pointer.x, y - pointer.y);
+    if (d < best) { best = d; closest = word; }
+  }
+  return best < HOVER_RADIUS * 2.4 ? closest : null;
+}
+
+function animationFrame(now) {
+  if (tourActive) updateTour(now);
+  const deltaSeconds = lastFrameAt ? (now - lastFrameAt) / 1000 : 1 / 60;
+  lastFrameAt = now;
+  smoothFocusCamera(deltaSeconds);
+  const elapsed = isPlaying ? (now - storyStart) / 1000 : pausedSeconds;
+  drawScene(ctx, elapsed, PREVIEW_W, PREVIEW_H, { exportMode: false });
+  requestAnimationFrame(animationFrame);
+}
+
+function loadImage(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  const objectUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    originalImage = image;
+    removedImageCanvas = null;
+    buildPortrait(originalImage);
+    setStatus(photoStatus, 'Photo ready. You can now create the word portrait or remove its background.', 'success');
+    if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = objectUrl;
+    stageHint.style.display = 'none';
+    storyStart = performance.now();
+    pausedSeconds = 0;
+    isPlaying = true;
+    removeBgBtn.textContent = '✦ Remove background';
+    playBtn.textContent = 'Ⅱ Pause story';
+    playBtn.classList.add('active');
+  };
+  image.onerror = () => {
+    URL.revokeObjectURL(objectUrl);
+    setStatus(photoStatus, 'Could not open that image. Please choose a JPG, PNG or WEBP photo.', 'error');
+  };
+  image.src = objectUrl;
+}
+
+function loadSegmentationScript() {
+  return new Promise((resolve, reject) => {
+    if (window.SelfieSegmentation) return resolve();
+    const existing = document.querySelector('script[data-selfie-segmentation]');
+    if (existing) {
+      existing.addEventListener('load', resolve, { once: true });
+      existing.addEventListener('error', reject, { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js';
+    script.async = true;
+    script.dataset.selfieSegmentation = 'true';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('The AI background-removal library could not be loaded.'));
+    document.head.appendChild(script);
+  });
+}
+
+async function removeBackground() {
+  if (!originalImage) return;
+  removeBgBtn.disabled = true;
+  setStatus(photoStatus, 'Loading the background-removal AI model…');
+  try {
+    await loadSegmentationScript();
+    const segmenter = new window.SelfieSegmentation({
+      locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+    });
+    segmenter.setOptions({ modelSelection: 1 });
+    let completed = false;
+    segmenter.onResults(results => {
+      if (completed) return;
+      completed = true;
+      const width = originalImage.naturalWidth;
+      const height = originalImage.naturalHeight;
+      const cutout = document.createElement('canvas');
+      cutout.width = width;
+      cutout.height = height;
+      const cutoutContext = cutout.getContext('2d');
+      cutoutContext.drawImage(originalImage, 0, 0, width, height);
+      cutoutContext.globalCompositeOperation = 'destination-in';
+      cutoutContext.filter = 'blur(0.7px)';
+      cutoutContext.drawImage(results.segmentationMask, 0, 0, width, height);
+      cutoutContext.filter = 'none';
+      cutoutContext.globalCompositeOperation = 'source-over';
+      removedImageCanvas = cutout;
+      buildPortrait(removedImageCanvas);
+      setStatus(photoStatus, 'Background removed. The transparent cutout is now rebuilt as a detailed word portrait.', 'success');
+      segmenter.close();
+      removeBgBtn.disabled = false;
+      removeBgBtn.textContent = '✓ Background removed';
+    });
+    await segmenter.send({ image: originalImage });
+    // Some browsers can fail before onResults is called; do not leave the control locked.
+    window.setTimeout(() => {
+      if (!completed) {
+        removeBgBtn.disabled = false;
+        setStatus(photoStatus, 'The model did not return a mask. Try a front-facing photo with a clear subject.', 'error');
+        try { segmenter.close(); } catch (_) {}
+      }
+    }, 15000);
+  } catch (error) {
+    removeBgBtn.disabled = false;
+    setStatus(photoStatus, `${error.message} Check your internet connection and try again.`, 'error');
+  }
+}
+
+function savePng() {
+  if (!photoReady) return;
+  const link = document.createElement('a');
+  link.download = 'love-letter-portrait.png';
+  link.href = stage.toDataURL('image/png');
+  link.click();
+}
+
+function startTour() {
+  if (!photoReady) {
+    setStatus(tourStatus, 'Choose a photo first, then start the guided tour.');
+    return;
+  }
+  tourActive = true;
+  tourStart = performance.now();
+  tourBtn.classList.add('active');
+  tourBtn.textContent = 'Tour running…';
+}
+
+function selectedMusicVolume() {
+  return Math.max(0, Math.min(1, Number(musicVolumeInput.value) / 100));
+}
+
+async function ensureMusicAudioGraph() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) throw new Error('This browser does not support Web Audio. Try the latest Chrome or Edge.');
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
+    musicSourceNode = audioContext.createMediaElementSource(musicAudio);
+    musicGainNode = audioContext.createGain();
+    recordingAudioDestination = audioContext.createMediaStreamDestination();
+    musicSourceNode.connect(musicGainNode);
+    // Send the same mastered music to the speakers and to the video recorder.
+    musicGainNode.connect(audioContext.destination);
+    musicGainNode.connect(recordingAudioDestination);
+    musicGainNode.gain.value = selectedMusicVolume();
+  }
+  if (audioContext.state === 'suspended') await audioContext.resume();
+}
+
+function setMusicGain(target, fadeSeconds = 0) {
+  if (!musicGainNode || !audioContext) return;
+  const now = audioContext.currentTime;
+  const gain = musicGainNode.gain;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(gain.value, now);
+  if (fadeSeconds > 0) gain.linearRampToValueAtTime(target, now + fadeSeconds);
+  else gain.setValueAtTime(target, now);
+}
+
+async function playMusicPreview() {
+  if (!musicLoaded) {
+    setStatus(musicStatus, 'Choose an MP3, WAV or other supported audio file first.');
+    return;
+  }
+  try {
+    const graphReady = ensureMusicAudioGraph();
+    if (musicFadeTimer) window.clearTimeout(musicFadeTimer);
+    const target = selectedMusicVolume();
+    setMusicGain(0);
+    // Invoke play directly in the button's user gesture before awaiting setup.
+    const playbackStarted = musicAudio.play();
+    await Promise.all([graphReady, playbackStarted]);
+    setMusicGain(target, 1.15);
+    musicToggleBtn.textContent = 'Ⅱ Pause music';
+    musicToggleBtn.classList.add('active');
+    setStatus(musicStatus, 'Music is playing in the website. The same track will be included in your exported video.', 'success');
+  } catch (error) {
+    setStatus(musicStatus, `Could not play this track: ${error.message}`, 'error');
+  }
+}
+
+function pauseMusicPreview() {
+  if (!musicAudio || musicAudio.paused) return;
+  if (musicFadeTimer) window.clearTimeout(musicFadeTimer);
+  setMusicGain(0, .65);
+  musicFadeTimer = window.setTimeout(() => {
+    musicAudio.pause();
+    musicToggleBtn.textContent = '▶ Play music';
+    musicToggleBtn.classList.remove('active');
+    setMusicGain(selectedMusicVolume());
+    setStatus(musicStatus, 'Music paused. Your selected track is ready for preview or video export.');
+  }, 680);
+}
+
+async function prepareMusicForExport() {
+  if (!musicLoaded) return false;
+  const graphReady = ensureMusicAudioGraph();
+  if (musicFadeTimer) window.clearTimeout(musicFadeTimer);
+  musicAudio.pause();
+  try { musicAudio.currentTime = 0; } catch (_) {}
+  setMusicGain(0);
+  // Start the audio synchronously from the Render button's user gesture.
+  const playbackStarted = musicAudio.play();
+  await Promise.all([graphReady, playbackStarted]);
+  setMusicGain(selectedMusicVolume(), 1.0);
+  musicToggleBtn.textContent = 'Ⅱ Pause music';
+  musicToggleBtn.classList.add('active');
+  return true;
+}
+
+function finishExportMusic() {
+  if (!musicLoaded) return;
+  if (audioContext && musicGainNode) setMusicGain(0, .25);
+  window.setTimeout(() => {
+    musicAudio.pause();
+    try { musicAudio.currentTime = 0; } catch (_) {}
+    setMusicGain(selectedMusicVolume());
+    musicToggleBtn.textContent = '▶ Play music';
+    musicToggleBtn.classList.remove('active');
+  }, 280);
+}
+
+function supportedRecorderType() {
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  const candidates = [
+    'video/mp4;codecs=avc1.42E01E',
+    'video/mp4',
+    'video/webm;codecs=vp9',
+    'video/webm;codecs=vp8',
+    'video/webm'
+  ];
+  return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
+}
+
+async function renderVideo() {
+  if (!photoReady || activeRecorder || recordBtn.disabled) return;
+  if (!HTMLCanvasElement.prototype.captureStream || !window.MediaRecorder) {
+    setStatus(exportStatus, 'This browser does not support canvas video recording. Try the latest Chrome or Edge.', 'error');
+    return;
+  }
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = EXPORT_W;
+  exportCanvas.height = EXPORT_H;
+  const exportContext = exportCanvas.getContext('2d', { alpha: false });
+  // Separate sharp-frame and previous-frame buffers create a subtle motion-blur trail.
+  const sharpFrame = document.createElement('canvas');
+  sharpFrame.width = EXPORT_W;
+  sharpFrame.height = EXPORT_H;
+  const sharpContext = sharpFrame.getContext('2d', { alpha: false });
+  const previousFrame = document.createElement('canvas');
+  previousFrame.width = EXPORT_W;
+  previousFrame.height = EXPORT_H;
+  const previousContext = previousFrame.getContext('2d', { alpha: false });
+  const olderFrame = document.createElement('canvas');
+  olderFrame.width = EXPORT_W;
+  olderFrame.height = EXPORT_H;
+  const olderContext = olderFrame.getContext('2d', { alpha: false });
+  const videoStream = exportCanvas.captureStream(30);
+  recordBtn.disabled = true;
+  recordBtn.textContent = 'Preparing your reel…';
+  musicToggleBtn.disabled = true;
+  musicVolumeInput.disabled = true;
+  let musicIncluded = false;
+  try {
+    musicIncluded = await prepareMusicForExport();
+  } catch (error) {
+    videoStream.getTracks().forEach(track => track.stop());
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● Render 1080 × 1920 video';
+    musicToggleBtn.disabled = !musicLoaded;
+    musicVolumeInput.disabled = false;
+    setStatus(exportStatus, `Music could not be prepared for export: ${error.message}`, 'error');
+    return;
+  }
+  // Combine the canvas video with the selected music track when one is loaded.
+  const streamTracks = [...videoStream.getVideoTracks()];
+  if (musicIncluded && recordingAudioDestination) {
+    streamTracks.push(...recordingAudioDestination.stream.getAudioTracks());
+  }
+  const stream = new MediaStream(streamTracks);
+  const mimeType = supportedRecorderType();
+  let recorder;
+  try {
+    recorder = mimeType ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12000000 }) : new MediaRecorder(stream);
+  } catch (error) {
+    videoStream.getTracks().forEach(track => track.stop());
+    finishExportMusic();
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● Render 1080 × 1920 video';
+    musicToggleBtn.disabled = !musicLoaded;
+    musicVolumeInput.disabled = false;
+    setStatus(exportStatus, 'Could not start the video recorder in this browser. Try Chrome or Edge.', 'error');
+    return;
+  }
+  activeRecorder = recorder;
+  const chunks = [];
+  const duration = Number(durationSelect.value) || 12;
+  const start = performance.now();
+  recordBtn.disabled = true;
+  recordBtn.textContent = 'Rendering your reel…';
+  progressBar.style.width = '0%';
+  setStatus(exportStatus, `Rendering ${duration} seconds at 1080 × 1920 with motion blur${musicIncluded ? ' and background music' : ' (no music selected)'}…`);
+
+  recorder.ondataavailable = event => {
+    if (event.data && event.data.size > 0) chunks.push(event.data);
+  };
+  recorder.onerror = () => {
+    if (exportTimer) clearInterval(exportTimer);
+    videoStream.getTracks().forEach(track => track.stop());
+    finishExportMusic();
+    activeRecorder = null;
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● Render 1080 × 1920 video';
+    musicToggleBtn.disabled = !musicLoaded;
+    musicVolumeInput.disabled = false;
+    setStatus(exportStatus, 'Video recording failed. Please try again in Chrome or Edge.', 'error');
+  };
+  recorder.onstop = () => {
+    if (exportTimer) clearInterval(exportTimer);
+    videoStream.getTracks().forEach(track => track.stop());
+    finishExportMusic();
+    const finalType = recorder.mimeType || mimeType || 'video/webm';
+    const blob = new Blob(chunks, { type: finalType });
+    const extension = finalType.includes('mp4') ? 'mp4' : 'webm';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `love-letter-reel-1080x1920.${extension}`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    progressBar.style.width = '100%';
+    setStatus(exportStatus, `Your ${extension.toUpperCase()} reel is ready · 1080 × 1920 · ${duration}s${musicIncluded ? ' · background music included' : ' · no music track selected'}.`, musicIncluded ? 'success' : '');
+    activeRecorder = null;
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● Render 1080 × 1920 video';
+    musicToggleBtn.disabled = !musicLoaded;
+    musicVolumeInput.disabled = false;
+  };
+
+  function renderExportFrame(seconds) {
+    drawScene(sharpContext, seconds, EXPORT_W, EXPORT_H, { exportMode: true });
+    // Blend blurred previous frames over the current crisp frame using SCREEN:
+    // black background pixels stay black while moving text leaves a soft trail.
+    exportContext.clearRect(0, 0, EXPORT_W, EXPORT_H);
+    exportContext.drawImage(sharpFrame, 0, 0);
+    exportContext.save();
+    exportContext.globalCompositeOperation = 'screen';
+    exportContext.globalAlpha = .075;
+    exportContext.filter = 'blur(5px)';
+    exportContext.drawImage(olderFrame, 0, 0);
+    exportContext.globalAlpha = .14;
+    exportContext.filter = 'blur(2.5px)';
+    exportContext.drawImage(previousFrame, 0, 0);
+    exportContext.restore();
+    exportContext.filter = 'none';
+    exportContext.globalCompositeOperation = 'source-over';
+    exportContext.globalAlpha = 1;
+    olderContext.clearRect(0, 0, EXPORT_W, EXPORT_H);
+    olderContext.drawImage(previousFrame, 0, 0);
+    previousContext.clearRect(0, 0, EXPORT_W, EXPORT_H);
+    previousContext.drawImage(sharpFrame, 0, 0);
+  }
+
+  // Draw the first frame before recording starts so the file never begins black.
+  renderExportFrame(0);
+  recorder.start(250);
+  let musicFadeOutStarted = false;
+  exportTimer = window.setInterval(() => {
+    const elapsed = (performance.now() - start) / 1000;
+    renderExportFrame(elapsed);
+    progressBar.style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+    if (musicIncluded && !musicFadeOutStarted && elapsed >= Math.max(0, duration - 1.15)) {
+      musicFadeOutStarted = true;
+      setMusicGain(0, 1.05);
+    }
+    if (elapsed >= duration && recorder.state !== 'inactive') recorder.stop();
+  }, 1000 / 30);
+}
+
+musicFileInput.addEventListener('change', event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('audio/')) {
+    setStatus(musicStatus, 'Please choose a supported audio file such as MP3, WAV, M4A or OGG.', 'error');
+    return;
+  }
+  if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
+  musicAudio.pause();
+  musicObjectUrl = URL.createObjectURL(file);
+  musicAudio.src = musicObjectUrl;
+  musicAudio.load();
+  musicLoaded = true;
+  musicToggleBtn.disabled = false;
+  musicToggleBtn.textContent = '▶ Play music';
+  musicToggleBtn.classList.remove('active');
+  setStatus(musicStatus, `Loaded: ${file.name}. Press “Play music” to preview. This track will also be mixed into your exported video.`, 'success');
+});
+
+musicToggleBtn.addEventListener('click', () => {
+  if (musicAudio.paused) playMusicPreview();
+  else pauseMusicPreview();
+});
+
+musicVolumeInput.addEventListener('input', () => {
+  const volume = selectedMusicVolume();
+  musicVolumeValue.textContent = `${Math.round(volume * 100)}%`;
+  if (musicGainNode && musicAudio.paused) setMusicGain(volume);
+  else if (musicGainNode && musicAudio.played) setMusicGain(volume, .12);
+});
+
+musicAudio.addEventListener('error', () => {
+  if (musicLoaded) setStatus(musicStatus, 'This audio file could not be decoded by the browser. Try an MP3 or WAV file.', 'error');
+});
+
+fileInput.addEventListener('change', event => loadImage(event.target.files && event.target.files[0]));
+removeBgBtn.addEventListener('click', removeBackground);
+savePngBtn.addEventListener('click', savePng);
+recordBtn.addEventListener('click', renderVideo);
+tourBtn.addEventListener('click', startTour);
+
+playBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    pausedSeconds = (performance.now() - storyStart) / 1000;
+    isPlaying = false;
+    playBtn.textContent = '▶ Play story';
+    playBtn.classList.remove('active');
+  } else {
+    storyStart = performance.now() - pausedSeconds * 1000;
+    isPlaying = true;
+    playBtn.textContent = 'Ⅱ Pause story';
+    playBtn.classList.add('active');
+  }
+});
+
+loopBtn.addEventListener('click', () => {
+  loopEnabled = !loopEnabled;
+  loopBtn.textContent = loopEnabled ? '↻ Loop on' : '↻ Loop off';
+  loopBtn.classList.toggle('active', loopEnabled);
+});
+
+fontSelect.addEventListener('change', () => {
+  if (photoReady) buildPortrait(removedImageCanvas || originalImage);
+});
+
+function getPointerOnStage(event) {
+  const rect = stage.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) / rect.width * PREVIEW_W,
+    y: (event.clientY - rect.top) / rect.height * PREVIEW_H
+  };
+}
+
+function closestWordAt(x, y, camera) {
+  let nearest = null;
+  let nearestDistance = Infinity;
+  for (const word of words) {
+    const sx = PREVIEW_W / 2 + (word.x + word.width / 2 - camera.focusX) * camera.zoom;
+    const sy = PREVIEW_H / 2 + (word.y - camera.focusY) * camera.zoom;
+    const distance = Math.hypot(sx - x, sy - y);
+    if (distance < nearestDistance) {
+      nearestDistance = distance;
+      nearest = word;
+    }
+  }
+  return { word: nearest, distance: nearestDistance };
+}
+
+stage.addEventListener('pointermove', event => {
+  if (tourActive) {
+    tourActive = false;
+    tourBtn.classList.remove('active');
+    tourBtn.textContent = '◎ Guided tour';
+    tourStatus.textContent = 'Tour paused. Hold the left mouse button on a word to zoom slowly; drag while holding to pan.';
+  }
+  pointer = getPointerOnStage(event);
+  // Only a held left-button drag can move the focused camera.
+  if (isPointerHeld) updateFocusTargetFromPointer();
+});
+
+stage.addEventListener('pointerdown', event => {
+  if (!photoReady || event.button !== 0) return;
+  event.preventDefault();
+  try { stage.setPointerCapture(event.pointerId); } catch (_) {}
+
+  if (!isPlaying) {
+    storyStart = performance.now() - pausedSeconds * 1000;
+    isPlaying = true;
+    playBtn.textContent = 'Ⅱ Pause story';
+    playBtn.classList.add('active');
+  }
+
+  pointer = getPointerOnStage(event);
+  const elapsed = (performance.now() - storyStart) / 1000;
+  const camera = getSceneCamera(elapsed);
+  const hit = closestWordAt(pointer.x, pointer.y, camera);
+
+  // A press on a word starts a hold-only close-up. Nothing stays zoomed after release.
+  if (hit.word && hit.distance <= 64) {
+    const anchorX = hit.word.x + hit.word.width / 2;
+    const anchorY = hit.word.y;
+    focusAnimation = {
+      word: hit.word,
+      startAt: elapsed,
+      releaseAt: null,
+      releaseStrength: 1,
+      anchorX,
+      anchorY,
+      pointerStartX: pointer.x,
+      pointerStartY: pointer.y,
+      targetX: anchorX,
+      targetY: anchorY,
+      currentX: camera.focusX,
+      currentY: camera.focusY
+    };
+    isPointerHeld = true;
+    activeWordKey = `${hit.word.language}|${hit.word.text}`;
+    activePhraseEl.textContent = hit.word.text;
+    activeLanguageEl.textContent = hit.word.language;
+    tourStatus.textContent = `Holding · ${hit.word.language}. Keep the left button down and drag to pan; release to zoom out.`;
+  }
+});
+
+stage.addEventListener('pointerup', event => {
+  if (event.button !== 0) return;
+  const elapsed = isPlaying ? (performance.now() - storyStart) / 1000 : pausedSeconds;
+  beginFocusRelease(elapsed);
+  try { stage.releasePointerCapture(event.pointerId); } catch (_) {}
+});
+
+stage.addEventListener('pointercancel', () => {
+  const elapsed = isPlaying ? (performance.now() - storyStart) / 1000 : pausedSeconds;
+  beginFocusRelease(elapsed);
+});
+
+stage.addEventListener('lostpointercapture', () => {
+  if (!isPointerHeld) return;
+  const elapsed = isPlaying ? (performance.now() - storyStart) / 1000 : pausedSeconds;
+  beginFocusRelease(elapsed);
+});
+
+stage.addEventListener('pointerleave', () => {
+  if (!isPointerHeld && !focusAnimation && !tourActive) pointer = { x: -1000, y: -1000 };
+});
+
+requestAnimationFrame(animationFrame);
+</script>
+</body>
+</html>

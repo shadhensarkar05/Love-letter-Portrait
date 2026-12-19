@@ -1,0 +1,9 @@
+{
+  "name": "love-letter-portrait",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A vertical 1080x1920 love-letter portrait with 52 languages, background removal, camera zoom story, guided tour and video export.",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 ."
+  }
+}
